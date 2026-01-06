@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset='utf-8'>
+<title>Restaurant Booking LIFF</title>
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+</head>
+<body>
+<h2>LINE LIFF – ระบบจองโต๊ะร้านอาหาร</h2>
+<input id="date" type="date"><br>
+<input id="time" type="time"><br>
+<select id="type">
+<option value="2">โต๊ะ 2 คน</option>
+<option value="4">โต๊ะ 4 คน</option>
+<option value="6">โต๊ะ 6 คน</option>
+</select><br>
+<button onclick="check()">ตรวจสอบโต๊ะว่าง</button>
+
+<script>
+async function init() {
+await liff.init({ liffId: "YOUR_LIFF_ID" });
+window.profile = await liff.getProfile();
+}
+async function check() {
+const d = date.value, t = time.value, tp = type.value;
+const res = await fetch(`check.php?date=${d}&time=${t}&type=${tp}`);
+const tables = await res.json();
+if (tables.length === 0) alert("โต๊ะเต็ม");
+else alert("เหลือโต๊ะว่าง " + tables.length + " ตัว");
+}
+init();
+</script>
+</body>
+</html>
